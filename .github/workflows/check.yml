@@ -1,0 +1,16 @@
+name: check
+on:
+  push:
+    branches: [ci/check]
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: env
+        run: |
+          sw_vers; swift --version; sysctl -n hw.model hw.memsize hw.ncpu; xcode-select -p; ls /Library/Developer | head
+      - name: run
+        run: bash ci-run.sh
