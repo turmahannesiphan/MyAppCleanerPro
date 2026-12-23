@@ -4,7 +4,11 @@ on:
     branches: [ci/check]
 jobs:
   mac:
-    runs-on: macos-15
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15, macos-14]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
